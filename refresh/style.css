@@ -1,0 +1,344 @@
+/* ==========================================================
+   Kenafric Beverages & Bottlers: product launch placeholders
+   One stylesheet for all three pages. The look of each page
+   is set by the block that matches <html data-product="...">.
+   To restyle a product, edit its block below.
+   ========================================================== */
+
+:root {
+  --ink: #fff8ec;            /* main text colour */
+  --ink-soft: rgba(255, 248, 236, 0.78);
+  --accent: #ffe34d;         /* dot, link hover, highlights */
+  --backdrop: #c8102e;       /* page background (gradient) */
+  --page: #c8102e;           /* flat colour behind the gradient */
+  --bubble: 255, 255, 255;   /* bubble outline colour, as r, g, b */
+  --bubble-shine: 255, 255, 255;
+  --name-size: min(24vw, 44vh);
+  --name-style: normal;
+  --name-case: uppercase;
+  --name-tracking: -0.045em;
+  --pad: clamp(20px, 4vw, 56px);
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+html[data-product="burst"] {
+  --ink: #fff8ec;
+  --ink-soft: rgba(255, 248, 236, 0.82);
+  --accent: #ffe34d;
+  --page: #b00020;
+  --backdrop: radial-gradient(120% 95% at 68% 42%, #ff9a1f 0%, #ff5a00 30%, #e3122b 68%, #a8001f 100%);
+  --name-size: min(25vw, 46vh);
+  --name-style: italic;
+}
+
+html[data-product="refresh"] {
+  --ink: #053b4a;
+  --ink-soft: rgba(5, 59, 74, 0.78);
+  --accent: #00a37a;
+  --page: #c9fbee;
+  --backdrop: radial-gradient(110% 90% at 72% 38%, #ffffff 0%, #d6fff3 28%, #8ef0dc 62%, #4fd6e3 100%);
+  --bubble: 6, 110, 130;
+  --bubble-shine: 255, 255, 255;
+  --name-size: min(19.5vw, 46vh);
+  --name-case: none;
+  --name-tracking: -0.055em;
+}
+
+html[data-product="cola-boost"] {
+  --ink: #fff0dc;
+  --ink-soft: rgba(255, 240, 220, 0.74);
+  --accent: #ffa51f;
+  --page: #140604;
+  --backdrop: radial-gradient(110% 85% at 74% 30%, #7a2210 0%, #3a1109 42%, #1a0805 75%, #0e0403 100%);
+  --bubble: 255, 214, 170;
+  --bubble-shine: 255, 240, 220;
+  --name-size: min(23vw, 27vh);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--page);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+}
+
+.backdrop,
+#fizz {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.backdrop {
+  background: var(--backdrop);
+}
+
+/* ---------- layout ---------- */
+
+.page {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: var(--pad);
+  padding: var(--pad);
+  padding-bottom: max(var(--pad), env(safe-area-inset-bottom));
+}
+
+.top,
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.hero {
+  align-self: end;
+  min-width: 0;
+}
+
+/* ---------- product name ---------- */
+
+.name {
+  margin: 0;
+  margin-left: -0.04em;
+  font-size: var(--name-size);
+  font-weight: 900;
+  font-style: var(--name-style);
+  line-height: 0.86;
+  letter-spacing: var(--name-tracking);
+  text-transform: var(--name-case);
+  cursor: default;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.name .word {
+  display: block;
+  white-space: nowrap;
+}
+
+.name .ch {
+  display: inline-block;
+  transform-origin: 50% 100%;
+  transition: transform 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+html[data-product="cola-boost"] .name .word + .word {
+  color: var(--accent);
+}
+
+/* letters rise in one after another (only when script.js has run) */
+.js .name .ch {
+  opacity: 0;
+  animation: letter-in 0.8s cubic-bezier(0.2, 1.25, 0.35, 1) forwards;
+  animation-delay: calc(var(--i) * 60ms + 120ms);
+}
+
+.name .ch.hop {
+  transform: translateY(-0.07em) scale(1.04, 1.08);
+  transition-duration: 0.12s;
+  transition-timing-function: ease-out;
+}
+
+@keyframes letter-in {
+  from { opacity: 0; transform: translateY(0.4em) scale(0.9, 0.7); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---------- line under the name ---------- */
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 20px 40px;
+  margin-top: clamp(20px, 3.2vw, 40px);
+}
+
+.line {
+  margin: 0;
+  max-width: 28ch;
+  text-wrap: balance;
+  font-size: clamp(1.25rem, 2.3vw, 2rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.when {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  margin: 0;
+  font-size: clamp(1.25rem, 2.3vw, 2rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.dot {
+  position: relative;
+  flex: none;
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  animation: ping 2.4s ease-out infinite;
+}
+
+@keyframes ping {
+  0%   { transform: scale(1);   opacity: 0.9; }
+  70%  { transform: scale(3.2); opacity: 0; }
+  100% { transform: scale(3.2); opacity: 0; }
+}
+
+/* ---------- optional countdown (shown when a launch date is set) ---------- */
+
+.countdown {
+  display: flex;
+  gap: clamp(14px, 2.4vw, 32px);
+  margin: 0;
+}
+
+.countdown div {
+  display: flex;
+  flex-direction: column;
+  min-width: 2.2ch;
+}
+
+.countdown b {
+  font-size: clamp(1.75rem, 3.6vw, 3rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown span {
+  margin-top: 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+/* ---------- footer ---------- */
+
+.bottom {
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+
+.bottom nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+}
+
+.bottom a {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 2px no-repeat;
+  padding-bottom: 2px;
+  transition: background-size 0.25s ease, color 0.2s ease;
+}
+
+.bottom a:hover {
+  background-size: 0 2px;
+  background-position: 100% 100%;
+}
+
+.bottom a:active {
+  opacity: 0.7;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.hint {
+  opacity: 0;
+  transition: opacity 0.8s ease 1.6s;
+}
+
+.js .hint {
+  opacity: 1;
+}
+
+.hint.used {
+  opacity: 0;
+  transition-delay: 0s;
+}
+
+/* ---------- small screens ---------- */
+
+@media (max-width: 640px) {
+  .meta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  html[data-product="cola-boost"] {
+    --name-size: min(27vw, 27vh);
+  }
+}
+
+/* ---------- people who prefer less motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .js .name .ch {
+    opacity: 1;
+    animation: none;
+  }
+
+  .dot::after {
+    animation: none;
+    opacity: 0;
+  }
+
+  .hint {
+    display: none;
+  }
+}
