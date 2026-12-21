@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en" data-product="burst">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kenafric Beverages Product Placeholders</title>
+  <meta name="description" content="Coming soon placeholder pages for Burst, Refresh, and Cola Boost from Kenafric Beverages &amp; Bottlers.">
+  <meta name="theme-color" content="#6f3493">
+  <meta property="og:title" content="Kenafric Beverages Product Placeholders">
+  <meta property="og:description" content="STEAM Energy Drink launch pages for Burst, Cola Boost, and Refresh (400 ml PET bottles) from Kenafric Beverages &amp; Bottling Limited.">
+  <meta property="og:type" content="website">
+  <link id="favicon-link" rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%3E%3Crect%20width=%2264%22%20height=%2264%22%20rx=%2214%22%20fill=%22%236f3493%22/%3E%3Ctext%20x=%2232%22%20y=%2246%22%20text-anchor=%22middle%22%20font-family=%22Arial,sans-serif%22%20font-weight=%22900%22%20font-size=%2240%22%20fill=%22%23fef458%22%3EB%3C/text%3E%3C/svg%3E">
+  <link rel="preload" as="image" href="/textures/steam-burst-label.webp" crossorigin="anonymous">
+  <link rel="preload" as="image" href="/textures/steam-cola-boost-label.webp" crossorigin="anonymous">
+  <link rel="preload" as="image" href="/textures/steam-refresh-label.webp" crossorigin="anonymous">
+  <link rel="preload" as="image" href="/textures/steam-power-label.webp" crossorigin="anonymous">
+  <link rel="preload" as="image" href="/textures/steam-original-label.webp" crossorigin="anonymous">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body data-flavor="burst" data-scroll-progress="0" data-fizz-count="0">
+  <!-- Smooth cross-fading flavor radial backdrops -->
+  <div class="stage-backdrop" aria-hidden="true">
+    <div class="backdrop-layer backdrop-burst is-active" data-backdrop="burst"></div>
+    <div class="backdrop-layer backdrop-cola-boost" data-backdrop="cola-boost"></div>
+    <div class="backdrop-layer backdrop-refresh" data-backdrop="refresh"></div>
+    <div class="backdrop-layer backdrop-power" data-backdrop="power"></div>
+    <div class="backdrop-layer backdrop-recharge" data-backdrop="recharge"></div>
+    <div class="backdrop-layer backdrop-original" data-backdrop="original"></div>
+  </div>
+
+  <!-- Continuous unified Three.js 3D stage -->
+  <canvas id="webgl-stage" data-testid="webgl-stage" aria-label="Interactive 3D STEAM 400 ml PET bottle showcase. Drag horizontally to spin, tap or hold for fizz."></canvas>
+
+  <!-- Static fallback shown only when WebGL is unavailable -->
+  <div class="fallback-visual" aria-hidden="true">
+    <span style="font-family: var(--font-mono); font-size: 0.78rem; color: #fef458;">400 mL PET</span>
+    <strong id="fallback-name" style="font-family: var(--font-display); font-size: 3rem; line-height: 0.9; color: var(--surface-ink);">Burst</strong>
+    <span style="font-size: 0.85rem; color: var(--surface-ink-soft);">STEAM Energy Drink</span>
+  </div>
+
+  <!-- Three-zone Top Navigation Bar -->
+  <header class="top-bar">
+    <a href="/burst" class="brand-mark" data-nav-home>Kenafric Beverages</a>
+
+    <nav class="top-nav" aria-label="Primary navigation">
+      <a href="/burst" class="top-nav-link is-active" data-flavor-link="burst">Burst</a>
+      <a href="/cola-boost" class="top-nav-link" data-flavor-link="cola-boost">Cola Boost</a>
+      <a href="/refresh" class="top-nav-link" data-flavor-link="refresh">Refresh</a>
+      <span class="nav-divider" aria-hidden="true"></span>
+      <a href="/power" class="top-nav-link" data-flavor-link="power">Power</a>
+      <a href="/recharge" class="top-nav-link" data-flavor-link="recharge">Recharge</a>
+      <a href="/original" class="top-nav-link" data-flavor-link="original">Original</a>
+    </nav>
+
+    <button type="button" id="header-fizz-btn" class="top-cta">Pop Fizz</button>
+  </header>
+
+  <main class="page-shell">
+    <!-- Hero Viewport -->
+    <section id="hero" class="hero-section">
+      <div class="hero-copy">
+        <p class="hero-kicker">
+          <span>STEAM Energy Drink</span>
+          <span aria-hidden="true">·</span>
+          <span id="hero-volume">400 ml PET Bottle</span>
+          <span aria-hidden="true">·</span>
+          <span id="hero-status" class="hero-status">Coming soon</span>
+        </p>
+
+        <h1 id="flavor-heading" class="hero-title">Burst</h1>
+
+        <p id="flavor-tagline" class="hero-tagline">Bring your A-game. Make every moment count.</p>
+
+        <div id="hero-countdown" class="hero-countdown" role="timer" aria-label="Time left until launch" hidden>
+          <div class="hero-countdown-unit">
+            <span class="hero-countdown-num" data-unit="d">0</span>
+            <span class="hero-countdown-lbl">Days</span>
+          </div>
+          <div class="hero-countdown-unit">
+            <span class="hero-countdown-num" data-unit="h">00</span>
+            <span class="hero-countdown-lbl">Hours</span>
+          </div>
+          <div class="hero-countdown-unit">
+            <span class="hero-countdown-num" data-unit="m">00</span>
+            <span class="hero-countdown-lbl">Min</span>
+          </div>
+          <div class="hero-countdown-unit">
+            <span class="hero-countdown-num" data-unit="s">00</span>
+            <span class="hero-countdown-lbl">Sec</span>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <button type="button" id="explore-story-btn" class="btn-secondary">Explore Nutrition &amp; Blend</button>
+          <span class="hero-hint" id="interaction-hint">Drag bottle to spin · Hold to fizz</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scroll-Scrubbed Story Chapters -->
+    <section id="story-container" class="story-container" aria-label="Flavor story and tasting notes"></section>
+
+    <!-- Serving Specs Strip -->
+    <section id="specs" class="specs-section" aria-label="Energy & nutrition specifications">
+      <div class="specs-panel" id="specs-panel">
+        <div class="spec-item">
+          <span class="spec-label">Bottle Format</span>
+          <span class="spec-value" id="spec-volume">400 ml PET Bottle</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Energy (per 100 ml)</span>
+          <span class="spec-value" id="spec-temp">182 kJ / 44 kcal</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Caffeine (per 400 ml)</span>
+          <span class="spec-value" id="spec-profile">120 mg / 400 ml</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Key Functional Boost</span>
+          <span class="spec-value" id="spec-fizz">Zinc &amp; Vitamin C</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <span>Kenafric Beverages &amp; Bottling Limited · Product of Kenya</span>
+      <nav class="footer-links" aria-label="Flavor routes">
+        <a href="/burst" data-flavor-link="burst">Burst</a>
+        <a href="/cola-boost" data-flavor-link="cola-boost">Cola Boost</a>
+        <a href="/refresh" data-flavor-link="refresh">Refresh</a>
+        <a href="/power" data-flavor-link="power">Power</a>
+        <a href="/recharge" data-flavor-link="recharge">Recharge</a>
+        <a href="/original" data-flavor-link="original">Original</a>
+      </nav>
+    </footer>
+  </main>
+
+  <!-- Unified Collapsible Bottom Dock -->
+  <div class="dock-wrapper" id="dock-wrapper">
+    <button
+      type="button"
+      id="dock-toggle-btn"
+      class="dock-toggle"
+      aria-expanded="true"
+      aria-controls="control-dock"
+    >
+      Hide Controls
+    </button>
+
+    <div class="control-dock" id="control-dock" role="toolbar" aria-label="Flavor switcher and controls">
+      <div class="flavor-tabs" role="tablist" aria-label="Choose a flavor">
+        <button
+          type="button"
+          role="tab"
+          aria-selected="true"
+          class="flavor-btn is-active"
+          data-flavor-select="burst"
+        >
+          <span class="swatch" style="background: #6f3493;" aria-hidden="true"></span>
+          Burst
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          class="flavor-btn"
+          data-flavor-select="cola-boost"
+        >
+          <span class="swatch" style="background: #ed1e24;" aria-hidden="true"></span>
+          Cola Boost
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          class="flavor-btn"
+          data-flavor-select="refresh"
+        >
+          <span class="swatch" style="background: #f9dd4d;" aria-hidden="true"></span>
+          Refresh
+        </button>
+        <span class="dock-group-divider" aria-hidden="true"></span>
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          class="flavor-btn"
+          data-flavor-select="power"
+        >
+          <span class="swatch" style="background: #141417;" aria-hidden="true"></span>
+          Power
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          class="flavor-btn"
+          data-flavor-select="recharge"
+        >
+          <span class="swatch" style="background: #e04a1f;" aria-hidden="true"></span>
+          Recharge
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          class="flavor-btn"
+          data-flavor-select="original"
+        >
+          <span class="swatch" style="background: #1689cb;" aria-hidden="true"></span>
+          Original
+        </button>
+      </div>
+
+      <span class="dock-divider" aria-hidden="true"></span>
+
+      <button type="button" id="sound-toggle-btn" class="dock-action" aria-pressed="false" aria-label="Toggle pop sound">
+        Muted
+      </button>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
