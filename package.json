@@ -1,0 +1,16 @@
+{
+  "name": "kenafricbev-placeholder",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Product launch placeholder pages for Kenafric Beverages & Bottlers.",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node --check server.js",
+    "lint": "node --check server.js && node --check burst/script.js && node --check refresh/script.js && node --check cola-boost/script.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
